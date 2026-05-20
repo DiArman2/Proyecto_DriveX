@@ -1,0 +1,238 @@
+<app-navbar [role]="auth.role()" />
+
+    <main class="min-h-screen bg-black pt-16">
+      @if (car()) {
+        <!-- Hero Image -->
+        <div class="relative h-72 sm:h-96 overflow-hidden">
+          <img
+            [src]="car()!.image"
+            [alt]="car()!.brand + ' ' + car()!.model"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+
+          <!-- Back button -->
+          <button
+            (click)="goBack()"
+            class="absolute top-6 left-6 flex items-center gap-2 px-4 py-2
+                   bg-black/60 backdrop-blur-sm border border-zinc-700 rounded-xl
+                   text-white text-sm hover:bg-black/80 transition-colors cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+            Volver
+          </button>
+
+          <!-- Availability badge -->
+          <div class="absolute top-6 right-6">
+            @if (car()!.available) {
+              <span class="px-3 py-1.5 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white text-xs font-medium">
+                ● Disponible
+              </span>
+            } @else {
+              <span class="px-3 py-1.5 bg-zinc-800/80 backdrop-blur-sm border border-zinc-600 rounded-full text-zinc-400 text-xs font-medium">
+                ● No disponible
+              </span>
+            }
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+            <!-- Left: Details -->
+            <div class="lg:col-span-2 space-y-8">
+
+              <!-- Title -->
+              <div>
+                <p class="text-zinc-500 text-sm font-medium uppercase tracking-widest mb-1">{{ car()!.brand }}</p>
+                <h1 class="text-white text-4xl font-bold tracking-tight mb-2">{{ car()!.model }}</h1>
+                <div class="flex items-center gap-4">
+                  <span class="text-zinc-400 text-lg">{{ car()!.year }}</span>
+                  <span class="w-1 h-1 bg-zinc-600 rounded-full"></span>
+                  <span class="px-2.5 py-0.5 bg-zinc-800 border border-zinc-700 rounded-full text-zinc-300 text-sm capitalize">
+                    {{ car()!.category }}
+                  </span>
+                  <div class="flex items-center gap-1">
+                    <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <span class="text-white font-semibold">{{ car()!.rating }}</span>
+                    <span class="text-zinc-500 text-sm">({{ car()!.reviews }} reseñas)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div>
+                <h2 class="text-white text-lg font-semibold mb-3">Descripción</h2>
+                <p class="text-zinc-400 leading-relaxed">{{ car()!.description }}</p>
+              </div>
+
+              <!-- Specs grid -->
+              <div>
+                <h2 class="text-white text-lg font-semibold mb-4">Especificaciones</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 text-center">
+                    <svg class="w-5 h-5 text-zinc-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <p class="text-white font-semibold">{{ car()!.seats }}</p>
+                    <p class="text-zinc-500 text-xs mt-0.5">Asientos</p>
+                  </div>
+                  <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 text-center">
+                    <svg class="w-5 h-5 text-zinc-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <p class="text-white font-semibold capitalize">{{ car()!.transmission }}</p>
+                    <p class="text-zinc-500 text-xs mt-0.5">Transmisión</p>
+                  </div>
+                  <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 text-center">
+                    <svg class="w-5 h-5 text-zinc-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                    </svg>
+                    <p class="text-white font-semibold capitalize">{{ car()!.category }}</p>
+                    <p class="text-zinc-500 text-xs mt-0.5">Categoría</p>
+                  </div>
+                  <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 text-center">
+                    <svg class="w-5 h-5 text-zinc-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    <p class="text-white font-semibold">{{ car()!.year }}</p>
+                    <p class="text-zinc-500 text-xs mt-0.5">Año</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Features -->
+              <div>
+                <h2 class="text-white text-lg font-semibold mb-4">Características</h2>
+                <div class="flex flex-wrap gap-2">
+                  @for (feature of car()!.features; track feature) {
+                    <span class="px-3 py-1.5 bg-zinc-900 border border-zinc-700 rounded-full text-zinc-300 text-sm">
+                      {{ feature }}
+                    </span>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Booking Card -->
+            <div class="lg:col-span-1">
+              <div class="sticky top-24 bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+                <div class="mb-6">
+                  <span class="text-white text-3xl font-bold">\${{ car()!.price }}</span>
+                  <span class="text-zinc-400 text-base"> / día</span>
+                </div>
+
+                @if (!reservationSuccess()) {
+                  <form (ngSubmit)="makeReservation()" class="space-y-4">
+                    <div>
+                      <label class="block text-zinc-400 text-sm mb-1.5">Tu nombre</label>
+                      <input
+                        type="text"
+                        [(ngModel)]="clientName"
+                        name="clientName"
+                        required
+                        placeholder="Ej: Juan García"
+                        class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2.5
+                               text-white placeholder-zinc-500 text-sm
+                               focus:outline-none focus:border-white transition-colors"
+                      />
+                    </div>
+                    <div>
+                      <label class="block text-zinc-400 text-sm mb-1.5">Fecha de inicio</label>
+                      <input
+                        type="date"
+                        [(ngModel)]="startDate"
+                        name="startDate"
+                        required
+                        [min]="today"
+                        class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2.5
+                               text-white text-sm
+                               focus:outline-none focus:border-white transition-colors
+                               [color-scheme:dark]"
+                      />
+                    </div>
+                    <div>
+                      <label class="block text-zinc-400 text-sm mb-1.5">Fecha de fin</label>
+                      <input
+                        type="date"
+                        [(ngModel)]="endDate"
+                        name="endDate"
+                        required
+                        [min]="startDate || today"
+                        class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2.5
+                               text-white text-sm
+                               focus:outline-none focus:border-white transition-colors
+                               [color-scheme:dark]"
+                      />
+                    </div>
+
+                    @if (totalDays() > 0) {
+                      <div class="bg-zinc-800 rounded-xl p-4 space-y-2">
+                        <div class="flex justify-between text-sm">
+                          <span class="text-zinc-400">\${{ car()!.price }} × {{ totalDays() }} días</span>
+                          <span class="text-white">\${{ totalPrice() }}</span>
+                        </div>
+                        <div class="border-t border-zinc-700 pt-2 flex justify-between">
+                          <span class="text-white font-semibold">Total</span>
+                          <span class="text-white font-bold text-lg">\${{ totalPrice() }}</span>
+                        </div>
+                      </div>
+                    }
+
+                    @if (formError()) {
+                      <p class="text-red-400 text-sm">{{ formError() }}</p>
+                    }
+
+                    <button
+                      type="submit"
+                      [disabled]="!car()!.available"
+                      class="w-full py-3 bg-white text-black font-semibold rounded-xl
+                             hover:bg-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed
+                             transition-colors duration-200 cursor-pointer">
+                      {{ car()!.available ? 'Reservar ahora' : 'No disponible' }}
+                    </button>
+                  </form>
+                } @else {
+                  <div class="text-center py-6">
+                    <div class="w-14 h-14 bg-zinc-800 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                      </svg>
+                    </div>
+                    <h3 class="text-white font-semibold text-lg mb-2">¡Reserva confirmada!</h3>
+                    <p class="text-zinc-400 text-sm mb-6">
+                      Tu reserva del {{ car()!.brand }} {{ car()!.model }} ha sido registrada exitosamente.
+                    </p>
+                    <button
+                      (click)="goBack()"
+                      class="w-full py-2.5 border border-zinc-700 text-white text-sm rounded-xl
+                             hover:border-white transition-colors cursor-pointer">
+                      Explorar más carros
+                    </button>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      } @else {
+        <div class="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
+          <h2 class="text-white text-2xl font-bold mb-3">Vehículo no encontrado</h2>
+          <p class="text-zinc-400 mb-6">El vehículo que buscas no existe o fue eliminado.</p>
+          <button
+            (click)="goBack()"
+            class="px-6 py-2.5 bg-white text-black font-semibold rounded-xl hover:bg-zinc-200 transition-colors cursor-pointer">
+            Volver al catálogo
+          </button>
+        </div>
+      }
+    </main>

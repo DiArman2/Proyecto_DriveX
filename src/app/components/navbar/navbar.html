@@ -1,0 +1,51 @@
+ <nav class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-zinc-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+
+          <!-- Logo -->
+          <a routerLink="/" class="flex items-center gap-2.5 group">
+            <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center group-hover:bg-zinc-200 transition-colors">
+              <svg class="w-5 h-5 text-black" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-5h14v5z"/>
+                <circle cx="7.5" cy="14.5" r="1.5"/>
+                <circle cx="16.5" cy="14.5" r="1.5"/>
+              </svg>
+            </div>
+            <span class="text-white font-bold text-lg tracking-tight">DriveX</span>
+          </a>
+
+          <!-- Nav links -->
+          <div class="flex items-center gap-6">
+            @if (role() === 'cliente') {
+              <a routerLink="/cliente"
+                 class="text-zinc-400 hover:text-white text-sm font-medium transition-colors">
+                Explorar
+              </a>
+            }
+            @if (role() === 'propietario') {
+              <a routerLink="/propietario"
+                 class="text-zinc-400 hover:text-white text-sm font-medium transition-colors">
+                Mi Flota
+              </a>
+              <a routerLink="/propietario/nuevo"
+                 class="text-zinc-400 hover:text-white text-sm font-medium transition-colors">
+                Publicar
+              </a>
+            }
+
+            <!-- Role badge + logout -->
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 bg-zinc-800 border border-zinc-700 rounded-full text-zinc-300 text-xs font-medium capitalize">
+                {{ role() }}
+              </span>
+              <button
+                (click)="logout()"
+                class="text-zinc-500 hover:text-white text-sm transition-colors cursor-pointer">
+                Salir
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </nav>

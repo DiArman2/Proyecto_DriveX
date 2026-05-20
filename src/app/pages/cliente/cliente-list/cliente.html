@@ -1,0 +1,137 @@
+ <app-navbar [role]="auth.role()" />
+
+    <main class="min-h-screen bg-black pt-16">
+
+      <!-- Hero Section -->
+      <section class="relative px-4 sm:px-6 lg:px-8 py-20 max-w-7xl mx-auto">
+        <div class="max-w-2xl">
+          <p class="text-zinc-500 text-sm font-medium uppercase tracking-widest mb-4">DriveX Premium</p>
+          <h1 class="text-white text-5xl font-bold leading-tight tracking-tight mb-6">
+            Encuentra tu<br/>
+            <span class="text-zinc-400">próximo viaje</span>
+          </h1>
+          <p class="text-zinc-400 text-lg leading-relaxed">
+            Flota premium disponible ahora mismo. Reserva en minutos, conduce cuando quieras.
+          </p>
+        </div>
+
+        <!-- Stats -->
+        <div class="flex gap-10 mt-12">
+          <div>
+            <p class="text-white text-3xl font-bold">{{ carService.cars().length }}+</p>
+            <p class="text-zinc-500 text-sm mt-1">Vehículos</p>
+          </div>
+          <div class="w-px bg-zinc-800"></div>
+          <div>
+            <p class="text-white text-3xl font-bold">{{ carService.availableCars().length }}</p>
+            <p class="text-zinc-500 text-sm mt-1">Disponibles</p>
+          </div>
+          <div class="w-px bg-zinc-800"></div>
+          <div>
+            <p class="text-white text-3xl font-bold">5</p>
+            <p class="text-zinc-500 text-sm mt-1">Categorías</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Filters -->
+      <section class="sticky top-16 z-40 bg-black/95 backdrop-blur-md border-y border-zinc-800 px-4 sm:px-6 lg:px-8 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row gap-3">
+
+          <!-- Search -->
+          <div class="relative flex-1">
+            <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input
+              type="text"
+              [(ngModel)]="searchQuery"
+              (ngModelChange)="applyFilters()"
+              placeholder="Buscar por marca o modelo..."
+              class="w-full bg-zinc-900 border border-zinc-700 rounded-xl pl-10 pr-4 py-2.5
+                     text-white placeholder-zinc-500 text-sm
+                     focus:outline-none focus:border-white transition-colors"
+            />
+          </div>
+
+          <!-- Category filter -->
+          <select
+            [(ngModel)]="selectedCategory"
+            (ngModelChange)="applyFilters()"
+            class="bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm
+                   text-white focus:outline-none focus:border-white transition-colors cursor-pointer
+                   appearance-none min-w-36">
+            <option value="">Todas las categorías</option>
+            <option value="sedan">Sedán</option>
+            <option value="suv">SUV</option>
+            <option value="deportivo">Deportivo</option>
+            <option value="pickup">Pickup</option>
+            <option value="electrico">Eléctrico</option>
+          </select>
+
+          <!-- Transmission filter -->
+          <select
+            [(ngModel)]="selectedTransmission"
+            (ngModelChange)="applyFilters()"
+            class="bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm
+                   text-white focus:outline-none focus:border-white transition-colors cursor-pointer
+                   appearance-none min-w-36">
+            <option value="">Transmisión</option>
+            <option value="automatico">Automático</option>
+            <option value="manual">Manual</option>
+          </select>
+
+          <!-- Only available toggle -->
+          <button
+            (click)="toggleAvailable()"
+            [class]="onlyAvailable()
+              ? 'bg-white text-black border-white'
+              : 'bg-zinc-900 text-zinc-400 border-zinc-700 hover:border-zinc-500'"
+            class="border rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 cursor-pointer whitespace-nowrap">
+            Solo disponibles
+          </button>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- Results count -->
+        <div class="flex items-center justify-between mb-8">
+          <p class="text-zinc-400 text-sm">
+            <span class="text-white font-semibold">{{ filteredCars().length }}</span>
+            {{ filteredCars().length === 1 ? 'vehículo encontrado' : 'vehículos encontrados' }}
+          </p>
+          @if (hasActiveFilters()) {
+            <button
+              (click)="clearFilters()"
+              class="text-zinc-500 hover:text-white text-sm transition-colors cursor-pointer flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+              Limpiar filtros
+            </button>
+          }
+        </div>
+
+        <!-- Grid -->
+        @if (filteredCars().length > 0) {
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            @for (car of filteredCars(); track car.id) {
+              <app-car-card [car]="car" (cardClick)="goToDetail($event)" />
+            }
+          </div>
+        } @else {
+          <div class="flex flex-col items-center justify-center py-24 text-center">
+            <div class="w-16 h-16 bg-zinc-900 rounded-full flex items-center justify-center mb-4">
+              <svg class="w-8 h-8 text-zinc-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+            <h3 class="text-white text-lg font-semibold mb-2">Sin resultados</h3>
+            <p class="text-zinc-500 text-sm">Intenta con otros filtros o términos de búsqueda</p>
+          </div>
+        }
+      </section>
+    </main>
